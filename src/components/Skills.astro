@@ -35,6 +35,13 @@ const { skills } = Astro.props;
                 <span>{skills.kaggle.competitions} competitions</span>
                 <span>Silver: {skills.kaggle.medals.silver} / Bronze: {skills.kaggle.medals.bronze}</span>
               </div>
+              {skills.kaggle.latest_award && (
+                <div class="kaggle-award">
+                  <a href={skills.kaggle.latest_award.url}>
+                    {skills.kaggle.latest_award.title}: {skills.kaggle.latest_award.medal} Medal
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -114,6 +121,11 @@ const { skills } = Astro.props;
     gap: 4px;
     font-size: 0.8rem;
     color: var(--text-secondary);
+  }
+
+  .kaggle-award {
+    margin-top: 8px;
+    font-size: 0.8rem;
   }
 
   .cert-list {
