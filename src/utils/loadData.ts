@@ -98,6 +98,7 @@ export interface SkillsData {
     rank: string;
     medals: { silver: number; bronze: number };
     competitions: number;
+    latest_award?: { title: string; medal: string; url: string };
   };
   certifications: Certification[];
 }
